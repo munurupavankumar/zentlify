@@ -1,9 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* html needs the same background as body — otherwise elastic/rubber-band
+   overscroll (trackpad "bounce" at the top of the page) reveals the browser's
+   default white canvas above the sticky header for a frame, which reads as
+   the header "dropping down" with a white gap above it. */
+html {
+    background-color: #FAFAF8;
+    overscroll-behavior-y: none;
+}
 body{
     margin: 0;
     background-color: #FAFAF8;
+    overscroll-behavior-y: none;
     font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 

@@ -7,9 +7,10 @@ import { collection, query, where, getDocs } from "firebase/firestore";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "./ImageSlider.css";
-import { Button } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
+import { BRAND } from "@/theme";
 
 const Bestseller = ({ products: productsProp }) => {
   const router = useRouter();
@@ -44,10 +45,10 @@ const Bestseller = ({ products: productsProp }) => {
   if (!loading && (!products || products.length === 0)) return null;
 
   return (
-    <section>
+    <Box component="section" sx={{ py: { xs: 5, md: 8 }, bgcolor: "#fff" }}>
       <SectionHeading>Best Sellers</SectionHeading>
       {loading ? (
-        <p style={{ textAlign: "center", color: "#777" }}>Loading…</p>
+        <p style={{ textAlign: "center", color: BRAND.gray600 }}>Loading…</p>
       ) : (
         <Swiper
           slidesPerView={2.2}
@@ -60,7 +61,7 @@ const Bestseller = ({ products: productsProp }) => {
             1400: { slidesPerView: 6.5 },
           }}
           className="mySwiper"
-          style={{ padding: "0 16px 24px" }}
+          style={{ padding: "0 16px 4px" }}
         >
           {products.map((product) => (
             <SwiperSlide key={product.id} style={{ height: "auto" }}>
@@ -81,7 +82,7 @@ const Bestseller = ({ products: productsProp }) => {
           </SwiperSlide>
         </Swiper>
       )}
-    </section>
+    </Box>
   );
 };
 

@@ -6,6 +6,12 @@
     width: 100%;
 }
 
+.embla__container {
+    /* Embla animates this element's transform on every slide change; hinting
+       the compositor up front avoids a jank frame on the first transition. */
+    will-change: transform;
+}
+
 .embla__slide {
     display: flex;
     justify-content: center;
@@ -56,15 +62,15 @@
     align-items: center; /* Center content horizontally */
     text-align: center;
     
-    /* Semi-transparent dark overlay for contrast */
-    background: rgba(0, 0, 0, 0.4); 
+    /* Soft gradient overlay for contrast — reads better than a flat wash. */
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.6) 100%);
     color: #ffffff; /* White text */
     padding: 20px;
     transition: background 0.3s ease;
 }
 
 .embla-product-card:hover .embla-details-overlay {
-    background: rgba(0, 0, 0, 0.55); /* Darken slightly on hover */
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.68) 100%);
 }
 
 .embla-product-title {
@@ -73,8 +79,17 @@
 }
 
 
-/* Desktop view (Keep your media queries) */
-@media (min-width: 768px) {
+/* Tablet: an intermediate step instead of jumping straight from 240px to 80vh */
+@media (min-width: 600px) and (max-width: 1023px) {
+    .embla,
+    .embla__slide,
+    .embla-product-card {
+        height: 50vh;
+    }
+}
+
+/* Desktop view */
+@media (min-width: 1024px) {
     .embla {
         height: 80vh; /* Large height for desktop view */
         width: 100vw;
@@ -87,113 +102,33 @@
     .embla-product-card {
         height: 80vh;
     }
+}
+/* Title font-size is fluid (clamp), set inline via HeroCarousel's sx — no
+   CSS override needed here. */
 
-    /* Adjust font size for desktop */
-    .embla-product-title {
-        font-size: 3rem !important; /* Larger title for impact */
-    }
-}
-/* categories Css */
-.categories{
-    /* background-color: aquamarine; */
-    height: 6rem;
-    padding: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    flex-wrap: wrap;
-}
-.category{
-    padding: 2px 4px;
-    width: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: solid 1px black;
-    border-radius: 5px;
-}
-@media (min-width: 768px) {
-    .category {
-        width: 15rem; /* Desktop */
-        padding: 3px 6px;
-    }
-}
-/* Featuring Products */
-.carousel-heading {
-    text-align: center;
-    font-size: 2rem;
-    margin: 20px 0;
-    color: #333;
-  }
-  
-  .card {
-    background-color: antiquewhite;
-    border-radius: 10px;
-    height: 12rem;
-    width: 9rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    margin-left: 15px;
-    transition: transform 0.3s ease;
-  }
-  
-  .card:hover {
-    transform: translateY(-10px);
-  }
-  
-  .card-image {
+/* Spotlight hero (trending-product fallback, no purpose-shot banner image) —
+   a shorter, fixed height suits a framed product card + text, not a
+   full-bleed 80vh photograph. Compound selectors so these reliably win over
+   the full-bleed heights above regardless of source order. */
+.embla.embla--spotlight,
+.embla.embla--spotlight .embla__slide {
     width: 100%;
-    max-height: 40%;
-    margin-bottom: 1rem;
-  }
-  
-  .card-title {
-    font-size: 1rem;
-    margin:  0;
-    color: #555;
-  }
-  
-  .card-price {
-    font-size: .8rem;
-    color: #777;
-    margin: 0;
-  }
-  .card button{
-    border: solid 1px;
-    border-radius: 5px;
-    font-size: .8rem;
-    background-color: green;
-    padding: 2px 4px; 
-    margin-top: .8rem;
-  }
-  
+    height: 320px;
+}
 
-/* Desktop View */
-@media (min-width: 1024px) {
-    .carousel-heading {
-      font-size: 3rem;
-      margin: 30px 0;
+@media (min-width: 600px) and (max-width: 1023px) {
+    .embla.embla--spotlight,
+    .embla.embla--spotlight .embla__slide {
+        height: 340px;
     }
-  
-  .card {
-    height: 14rem;
-    width: 11rem;
-    margin-left: 20px;
-  }
+}
 
-  .card-title {
-    font-size: 1.2rem;
-  }
-
-  .card-price {
-    font-size: 1rem;
-  }
-
-  .card button {
-    font-size: 1rem;
-    padding: 4px 8px;
-  }
+@media (min-width: 1024px) {
+    .embla.embla--spotlight,
+    .embla.embla--spotlight .embla__slide {
+        width: 100%;
+        height: 420px;
+    }
 }
 /* Category Imges */
 .image-container {
@@ -229,155 +164,144 @@
   }
 }
 
-/* Trending Page */
-/* Main container for the trending items */
-.trending {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Two columns on smaller screens */
-  gap: 16px; /* Space between the cards */
-  padding: 16px; /* Padding around the container */
-  justify-content: center;
-  align-items: center;
-}
-
-/* Individual card styling */
-.trending-card {
-  position: relative; /* Allows positioning the title inside the image */
-  background-color: #f9f9f9;
-  border-radius: 12px;
-  overflow: hidden; /* Ensures the title doesn't overflow the image */
-  height: 250px; /* Taller card height */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Image styling */
-.trending-card img {
+/* Full-screen landing hero. The navbar is 56px on phones and 64px from
+   tablet upward, so the first view lands exactly at the next section. */
+.embla:not(.embla--spotlight) {
+  position: relative;
   width: 100%;
-  height: 100%; /* Make the image fill the card */
-  object-fit: cover; 
-  border-radius: 12px; /* Rounded corners */
+  height: calc(100svh - 56px);
+  min-height: 560px;
+  background: #171513;
 }
 
-/* Title styling (inside the image) */
-.trending-title {
-  position: absolute; 
-  bottom: 10px; 
-  left: 10px;
-  font-size: 1rem;
-  font-weight: bold;
-  background: rgba(0, 0, 0, 0.5); 
-  padding: 5px 10px; 
-  border-radius: 4px; 
+.embla:not(.embla--spotlight) .embla__container,
+.embla:not(.embla--spotlight) .embla__slide,
+.embla:not(.embla--spotlight) .embla-product-card {
+  height: 100%;
 }
 
-/* Hover effect for cards */
-.trending-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+.embla:not(.embla--spotlight) .embla-product-card {
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* Responsive design for mobile */
-@media (max-width: 767px) {
-  .trending {
-    grid-template-columns: repeat(2, 1fr); /* Exactly two columns on mobile */
-    gap: 12px; /* Reduce gap for smaller screens */
-  }
-
-  .trending-card {
-    height: 260px; /* Adjust card height for smaller screens */
-  }
-
-  .trending-title {
-    font-size: 0.9rem; /* Slightly smaller text on mobile */
-  }
+.embla:not(.embla--spotlight) .embla-image-container {
+  position: absolute;
+  inset: 0;
 }
 
-
-/* Footer */
-/* .footer {
-  background-color: #1e1e1e;
-  color: #f4f4f4;
-  padding: 1rem .5rem;
-  font-family: Arial, sans-serif;
+.embla:not(.embla--spotlight) .embla-image-container img {
+  object-position: 67% center;
+  transform: scale(1.015);
+  transition: transform 7s ease;
 }
 
-.footer-content {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
+.embla:not(.embla--spotlight) .embla-product-card:hover .embla-image-container img {
+  transform: scale(1.045);
 }
 
-.footer-section {
-  flex: 1;
-  min-width: 200px;
+.embla:not(.embla--spotlight) .embla-details-overlay {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: clamp(28px, 6vw, 96px);
+  padding-bottom: clamp(72px, 10vh, 110px);
+  background:
+    linear-gradient(90deg, rgba(10, 9, 8, 0.82) 0%, rgba(10, 9, 8, 0.58) 42%, rgba(10, 9, 8, 0.08) 72%),
+    linear-gradient(0deg, rgba(10, 9, 8, 0.48) 0%, transparent 38%);
 }
 
-.footer h2, .footer h3 {
-  font-size: 1.5rem;
-  margin-bottom: .5rem;
-  color: #f9c74f;
+.embla:not(.embla--spotlight) .embla-details-overlay > * {
+  max-width: 720px;
 }
 
-.footer p, .footer ul, .footer form {
-  font-size: 0.9rem;
+.embla:not(.embla--spotlight) .embla-product-title {
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.32);
 }
 
-.footer ul {
-  list-style: none;
-  padding: 0;
+.embla:not(.embla--spotlight) .embla-details-overlay p {
+  max-width: 590px;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: 0;
 }
 
-.footer ul li {
-  margin-bottom: 0.2rem;
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #ffb23e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
 }
 
-.footer ul li a {
-  color: #f4f4f4;
-  text-decoration: none;
-  transition: color 0.3s;
+.hero-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: currentColor;
 }
 
-.footer ul li a:hover {
-  color: #f9c74f;
-}
-.social-icons {
+.hero-dots {
+  position: absolute;
+  z-index: 4;
+  left: clamp(28px, 6vw, 96px);
+  bottom: clamp(28px, 5vh, 48px);
   display: flex;
   align-items: center;
-  justify-content: start;
-  gap: .5rem;
+  gap: 9px;
 }
 
-.social-icons a {
-  color: #f4f4f4;
-  
-  font-size: 1.2rem;
-  transition: color 0.3s;
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  cursor: pointer;
+  transition: width 220ms ease, background 220ms ease;
 }
 
-.social-icons a:hover {
-  color: #f9c74f;
+.hero-dot--active {
+  width: 34px;
+  background: #ff9900;
 }
 
-.footer-bottom {
-  text-align: center;
-  margin-top: 1rem;
-  border-top: 1px solid #444;
-  padding-top: 1rem;
-  font-size: 0.8rem;
+@media (min-width: 600px) {
+  .embla:not(.embla--spotlight) {
+    height: calc(100svh - 64px);
+    min-height: 600px;
+  }
 }
 
-@media (max-width: 768px) {
-  .footer-content {
-    flex-direction: column;
-    align-items: center;
+@media (max-width: 599px) {
+  .embla:not(.embla--spotlight) .embla-details-overlay {
+    justify-content: flex-end;
+    padding-top: 170px;
+    background:
+      linear-gradient(0deg, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.66) 54%, rgba(10, 9, 8, 0.12) 100%),
+      linear-gradient(90deg, rgba(10, 9, 8, 0.36), transparent);
   }
 
-  .footer-section {
-    text-align: center;
+  .embla:not(.embla--spotlight) .embla-image-container img {
+    object-position: 70% center;
   }
-  .social-icons {
-    justify-content: center;
+
+  .hero-eyebrow {
+    margin-bottom: 14px;
   }
-} */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embla-image-container img,
+  .hero-dot {
+    transition: none !important;
+  }
+}

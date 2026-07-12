@@ -4,7 +4,7 @@ import { collection, getDocs } from "firebase/firestore";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zentlify.com";
 
 export default async function sitemap() {
-  const staticRoutes = ["", "/products", "/about", "/contact"].map((path) => ({
+  const staticRoutes = ["", "/products", "/about", "/contact", "/disclosure"].map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: "weekly",
     priority: path === "" ? 1 : 0.7,

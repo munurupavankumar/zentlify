@@ -8,6 +8,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import ProductBadge from "@/components/ProductBadge";
 import RatingStars from "@/components/RatingStars";
 import { trackClick } from "@/lib/trackClick";
+import { BRAND, ELEVATION } from "@/theme";
 
 export default function ProductCard({ product }) {
   return (
@@ -18,9 +19,16 @@ export default function ProductCard({ product }) {
         display: "flex",
         flexDirection: "column",
         position: "relative",
-        boxShadow: 3,
-        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-        "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
+        overflow: "hidden",
+        border: `1.5px solid ${BRAND.charcoal}`,
+        boxShadow: ELEVATION.card,
+        transition: "transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease",
+        "&:hover": {
+          transform: "translateY(-4px)",
+          boxShadow: ELEVATION.cardHover,
+          borderColor: BRAND.amber,
+        },
+        "&:hover .product-card-image": { transform: "scale(1.22)" },
       }}
     >
       {product.badge && (
@@ -34,19 +42,24 @@ export default function ProductCard({ product }) {
         href={`/products/${product.id}`}
         sx={{ textDecoration: "none", color: "inherit", display: "block" }}
       >
-        {/* Fixed 1:1 frame so every product image occupies the exact same area,
-            centered with object-fit: contain (no cropping, no jumpy sizes). */}
+        {/* Fixed 1:1 frame so every product image occupies the exact same
+            area. object-fit: cover fills the frame edge-to-edge, and a small
+            baseline zoom (1.08) crops into the generous white margin many
+            marketplace product photos are shot with — without it, cover
+            alone doesn't help when the source image is already square. */}
         <Box
           sx={{
             position: "relative",
             width: "100%",
             aspectRatio: "1 / 1",
-            bgcolor: "#fff",
-            borderBottom: "1px solid #f2f2f2",
+            bgcolor: BRAND.gray100,
+            overflow: "hidden",
+            borderBottom: `1px solid ${BRAND.gray200}`,
           }}
         >
           <Box
             component="img"
+            className="product-card-image"
             src={product.image || "/placeholder.jpg"}
             alt={product.name || "Product"}
             loading="lazy"
@@ -55,8 +68,10 @@ export default function ProductCard({ product }) {
               inset: 0,
               width: "100%",
               height: "100%",
-              objectFit: "contain",
-              p: 1.5,
+              objectFit: "cover",
+              objectPosition: "center",
+              transform: "scale(1.15)",
+              transition: "transform 0.4s ease",
             }}
           />
         </Box>

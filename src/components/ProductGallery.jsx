@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { Box } from "@mui/material";
+import { BRAND } from "@/theme";
 
 export default function ProductGallery({ images = [], alt = "" }) {
   const valid = images.filter(Boolean);
@@ -20,7 +21,7 @@ export default function ProductGallery({ images = [], alt = "" }) {
           width: "100%",
           aspectRatio: "1 / 1",
           bgcolor: "#fff",
-          border: "1px solid #eee",
+          border: `1.5px solid ${BRAND.charcoal}`,
           borderRadius: 2,
         }}
       >

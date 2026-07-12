@@ -6,6 +6,7 @@ import "./ImageSlider.css";
 import { useEffect, useState } from "react";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../app/api/firebase";
+import { Box } from "@mui/material";
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -38,7 +39,7 @@ const ImageSlider = ({ products: productsProp }) => {
   if (!trendingProducts || trendingProducts.length === 0) return null;
 
   return (
-    <section>
+    <Box component="section" sx={{ py: { xs: 5, md: 8 }, bgcolor: "#fff" }}>
       <SectionHeading>Trending Products</SectionHeading>
       <Swiper
         slidesPerView={2.2}
@@ -51,7 +52,7 @@ const ImageSlider = ({ products: productsProp }) => {
           1400: { slidesPerView: 6.5 },
         }}
         className="mySwiper"
-        style={{ padding: "0 16px 24px" }}
+        style={{ padding: "0 16px 4px" }}
       >
         {trendingProducts.map((product) => (
           <SwiperSlide key={product.id} style={{ height: "auto" }}>
@@ -59,7 +60,7 @@ const ImageSlider = ({ products: productsProp }) => {
           </SwiperSlide>
         ))}
       </Swiper>
-    </section>
+    </Box>
   );
 };
 
